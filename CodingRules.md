@@ -96,6 +96,19 @@ void CMyClass::onItemClicked(QModelIndex index)
 }
 ```
 
+## Pointer and reference
+The & and * suffixes refer to the type of a symbol, not its name. So make them stick to the type, not the name.
+
+**Do**
+```cpp
+void CMyClass::store(const QString& sText)
+```
+
+**Don't**
+```cpp
+void CMyClass::store(const QString &sText)
+```
+
 # Classes
 
 ## Class naming
