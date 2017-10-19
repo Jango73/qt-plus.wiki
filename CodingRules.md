@@ -32,7 +32,7 @@ pInstanciated = nullptr; // pFoundItem->property("item").value<QQuickItem*>();
 
 ## Instruction blocks
 Don't build methods with compressed code lines, instead smartly place an empty line between logically grouped statements and before a block statement (if, while, etc...).<br>
-Compressed text is not readable, as in a book.
+Compressed text is not easily readable.
 
 **Do**
 ```cpp
