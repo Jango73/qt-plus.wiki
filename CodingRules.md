@@ -170,11 +170,14 @@ The same rules as above apply here, except that m_ is replaced with s_ (for stat
 ## Class declaration
 In the header of a class, declare its contents in the following order:
 - Q_OBJECT macro (if class inherits a QObject)
+- Enumerators
+- QML Properties
 - Constructors and destructor
 - Setters
 - Getters
 - Operators
 - Public control methods
+- Invokable control methods
 - Protected control methods
 - Private control methods
 - Signals
@@ -206,4 +209,124 @@ CMyClass::CMyClass(const QString& sFrom, const QString& sTo)
 ```cpp
 CMyClass::CMyClass(const QString& sFrom, const QString& sTo) : QObject(nullptr), m_sFrom(sFrom), m_sTo(sTo) {
 }
+```
+
+## Header format
+Use the following format for headers.
+
+```cpp
+#pragma once
+
+#include "global.h"
+
+//-------------------------------------------------------------------------------------------------
+// Includes
+
+// Qt
+#include <QObject>
+
+// Application / library
+#include "SomeOtherClass.h"
+
+//-------------------------------------------------------------------------------------------------
+
+//! Defines a ...
+class xxx_EXPORT SomeClass : public QObject
+{
+    Q_OBJECT
+
+    //-------------------------------------------------------------------------------------------------
+    // QML properties
+    //-------------------------------------------------------------------------------------------------
+
+    Declare QML properties here...
+
+public:
+
+    //-------------------------------------------------------------------------------------------------
+    // Constructors and destructor
+    //-------------------------------------------------------------------------------------------------
+
+    //! Default constructor
+    SomeClass();
+
+    //! Copy constructor
+    SomeClass(const SomeClass& sTarget);
+
+    //! Destructor
+    virtual ~SomeClass();
+
+    //-------------------------------------------------------------------------------------------------
+    // Setters
+    //-------------------------------------------------------------------------------------------------
+
+    Declare setters here...
+
+    //-------------------------------------------------------------------------------------------------
+    // Getters
+    //-------------------------------------------------------------------------------------------------
+
+    Declare getters here...
+
+    //-------------------------------------------------------------------------------------------------
+    // Control methods
+    //-------------------------------------------------------------------------------------------------
+
+    Declare control methods here...
+
+    //-------------------------------------------------------------------------------------------------
+    // Invokable control methods
+    //-------------------------------------------------------------------------------------------------
+
+    Declare invokables here
+    Q_INVOKABLE ...
+
+    //-------------------------------------------------------------------------------------------------
+    // Protected control methods
+    //-------------------------------------------------------------------------------------------------
+
+protected:
+
+    Declare protected control methods here...
+
+    //-------------------------------------------------------------------------------------------------
+    // Private control methods
+    //-------------------------------------------------------------------------------------------------
+
+private:
+
+    Declare private control methods here...
+
+    //-------------------------------------------------------------------------------------------------
+    // Signals
+    //-------------------------------------------------------------------------------------------------
+
+signals:
+
+    Declare signals here...
+
+    //-------------------------------------------------------------------------------------------------
+    // Slots
+    //-------------------------------------------------------------------------------------------------
+
+protected slots:
+
+    Declare slots here...
+
+    //-------------------------------------------------------------------------------------------------
+    // Static properties
+    //-------------------------------------------------------------------------------------------------
+
+public / protected:
+
+    Declare static properties here...
+
+    //-------------------------------------------------------------------------------------------------
+    // Properties
+    //-------------------------------------------------------------------------------------------------
+
+protected:
+
+    Declare protected member variables here...
+};
 ```
