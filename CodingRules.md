@@ -1,5 +1,7 @@
 # General
 
+This file defines the coding rules for my projects.
+
 ## Spaces
 Put spaces between operators.
 
@@ -112,7 +114,7 @@ void CMyClass::store(const QString &sText)
 # Classes
 
 ## Class naming
-A class begins with the 'C' character and uses camel casing.
+A class begins with the 'C' character and uses upper camel casing.
 
 **Do**
 ```cpp
